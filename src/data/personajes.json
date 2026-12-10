@@ -1,11 +1,12 @@
 [
   {
     "id": "reves",
-    "name": "CARLOS",
-    "role": "Ofensivo",
+    "name": "Ofensivo",
+    "role": "Definición aérea",
     "description": "Especialista en ganar la red y ganar puntos con remates por tres.",
     "stats": {
       "hp": 90,
+      "maxHp": 90,
       "attack": 22,
       "defense": 10,
       "speed": 18
@@ -14,16 +15,17 @@
       "name": "Remate",
       "multiplier": 1.5,
       "power": 30,
-      "description": "Remate potente que saca la bola."
+      "description": "Remate potente que saca la bola por tres metros."
     }
   },
   {
     "id": "drive",
-    "name": "GONZALO",
-    "role": "Control",
+    "name": "Control",
+    "role": "Globo y pared",
     "description": "Jugador paciente que desgasta al rival desde el fondo de pista.",
     "stats": {
       "hp": 115,
+      "maxHp": 115,
       "attack": 15,
       "defense": 20,
       "speed": 13
@@ -37,11 +39,12 @@
   },
   {
     "id": "todoterreno",
-    "name": "JOSE",
-    "role": "Equilibrio",
+    "name": "Equilibrio",
+    "role": "Cobertura total",
     "description": "Se adapta a cualquier ritmo de partido. Su velocidad superior le permite llegar a bolas imposibles y golpear primero en casi cada turno.",
     "stats": {
       "hp": 100,
+      "maxHp": 100,
       "attack": 18,
       "defense": 15,
       "speed": 22
@@ -50,7 +53,7 @@
       "name": "Víbora",
       "multiplier": 1.45,
       "power": 28,
-      "description": "Golpe cortado lateral con efecto."
+      "description": "Golpe cortado lateral con efecto venenoso."
     }
   }
 ]
