@@ -24,7 +24,6 @@
   "themeClass": "fondo-bar",
   "description": "Desde la cristalera se ven todas las pistas indoor. Los jugadores comentan las jugadas mientras reponen fuerzas.",
   "npcId": "camarera_sara",
-  "lootItemId": "red-bull",
   "lootItems": [
     "red-bull",
     "cafe",
