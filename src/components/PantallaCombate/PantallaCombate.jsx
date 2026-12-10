@@ -12,6 +12,7 @@ const PantallaCombate = ({
   datosRival,
   onActualizarVidaJugador,
   onFinCombate,
+  onAbandonar,
 }) => {
   const [vidaRival, setVidaRival] = useState(datosRival.stats.hp);
   const [ocupado, setOcupado] = useState(false);
@@ -186,6 +187,14 @@ const PantallaCombate = ({
           >
             {jugador.special.name}{" "}
             {enfriamientoEspecial > 0 ? `(${enfriamientoEspecial}t)` : ""}
+          </button>
+
+          <button
+            className="boton boton-secundario"
+            disabled={ocupado || !!resultadoCombate}
+            onClick={onAbandonar}
+          >
+            Abandonar partido
           </button>
         </div>
       ) : (

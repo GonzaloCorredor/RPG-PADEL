@@ -167,7 +167,7 @@ function App() {
     mostrarAviso(`Has equipado: ${objeto.name}`);
   };
 
- const usarConsumible = (indiceInventario) => {
+  const usarConsumible = (indiceInventario) => {
     const objeto = inventario[indiceInventario];
     if (!objeto || !objeto.heal) return;
 
@@ -191,6 +191,12 @@ function App() {
     } else {
       mostrarAviso(`Recuperaste +${objeto.heal} de resistencia.`);
     }
+  };
+
+  const abandonarCombate = () => {
+    setRivalActivo(null);
+    setPantalla("exploracion");
+    mostrarAviso("Has abandonado el partido.");
   };
 
   const finalizarCombate = (resultado, datosRival) => {
@@ -291,6 +297,7 @@ function App() {
             }))
           }
           onFinCombate={finalizarCombate}
+          onAbandonar={abandonarCombate}
         />
       )}
 
