@@ -1,153 +1,246 @@
-.pantalla-seleccion {
-  justify-content: center;
-  gap: 0.65rem;
-  color: var(--texto-claro);
-  height: 100%;
-  overflow: hidden;
-}
-
-.pantalla-seleccion h2 {
-  text-align: center;
-  color: var(--amarillo-padel);
-  font-family: var(--fuente-pixel);
-  font-size: 1rem;
-  text-shadow: 2px 2px 0 #000000;
-  margin: 0;
-}
-
-.formulario-seleccion {
+.seleccion-personaje {
+  min-height: 100vh;
   width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  min-height: 0;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 32px;
+  box-sizing: border-box;
+  background: radial-gradient(circle at top, #0f2342 0%, #070d19 75%);
+  color: #f8fafc;
 }
 
-.grupo-entrada {
+.seleccion-personaje h1,
+.seleccion-personaje h2 {
+  color: #facc15;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  text-align: center;
+  text-shadow: 3px 3px 0 #000000;
+  margin: 0 0 20px 0;
+  letter-spacing: 1px;
+}
+
+/* Fila del input de nombre */
+.campo-nombre,
+.grupo-nombre {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  margin: 0 auto;
   flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
 }
 
-.grupo-entrada label {
-  font-family: var(--fuente-pixel);
-  font-size: 0.62rem;
-  color: var(--texto-claro);
+.campo-nombre label,
+.grupo-nombre label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #000000;
 }
 
-.grupo-entrada input {
-  padding: 0.4rem 0.7rem;
+.campo-nombre input,
+.grupo-nombre input {
+  background-color: #0b1324;
+  color: #ffffff;
+  border: 2px solid #94a3b8;
   border-radius: 4px;
-  border: 2px solid var(--texto-claro);
-  background: #060911;
-  color: var(--amarillo-padel);
-  font-family: var(--fuente-retro);
-  font-size: 1.3rem;
-  width: 240px;
-}
-
-.grupo-entrada input:focus {
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  min-width: 240px;
   outline: none;
-  border-color: var(--amarillo-padel);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.mensaje-error {
-  color: #f87171;
-  font-size: 1.05rem;
-  width: 100%;
-  text-align: center;
+.campo-nombre input::placeholder,
+.grupo-nombre input::placeholder {
+  color: #64748b;
 }
 
-.cuadricula-tarjetas {
+.campo-nombre input:focus,
+.grupo-nombre input:focus {
+  border-color: #facc15;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+}
+
+/* Contenedor de las 3 tarjetas: misma altura y alineación horizontal exacta */
+.grid-personajes,
+.lista-personajes,
+.contenedor-personajes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
-  margin: 0;
+  gap: 24px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto 30px auto;
 }
 
-.tarjeta-personaje {
-  background: linear-gradient(180deg, var(--jrpg-azul-arriba) 0%, var(--jrpg-azul-abajo) 100%);
-  border: 3px solid var(--amarillo-padel);
-  outline: 2px solid #000000;
-  border-radius: 6px;
-  padding: 0.8rem 0.95rem;
-  cursor: pointer;
+/* Tarjeta base */
+.tarjeta-personaje,
+.card-personaje {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.45rem;
-  color: var(--texto-claro);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  background: linear-gradient(180deg, #063970 0%, #032042 100%);
+  border: 3px solid #65a30d;
+  border-radius: 6px;
+  padding: 20px;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: relative;
+  transform: translateY(0) scale(1);
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    filter 0.18s ease;
 }
 
+/* Estado seleccionado: borde dorado y brillo sin levantar ni descuadrar el cuadro */
+.tarjeta-personaje.seleccionada,
+.tarjeta-personaje.activa,
+.card-personaje.seleccionada,
+.card-personaje.activa {
+  border-color: #facc15;
+  box-shadow:
+    0 0 18px rgba(250, 204, 21, 0.55),
+    inset 0 0 14px rgba(250, 204, 21, 0.18);
+  transform: translateY(0) scale(1);
+}
+
+/* Hover muy marcado al pasar el ratón (tanto en tarjetas normales como en la seleccionada) */
 .tarjeta-personaje:hover,
-.tarjeta-personaje.seleccionada {
-  transform: translateY(-2px);
-  box-shadow: 0 0 14px rgba(204, 255, 0, 0.35);
+.tarjeta-personaje.seleccionada:hover,
+.tarjeta-personaje.activa:hover,
+.card-personaje:hover,
+.card-personaje.seleccionada:hover,
+.card-personaje.activa:hover {
+  transform: translateY(-10px) scale(1.03);
+  border-color: #fef08a;
+  filter: brightness(1.18);
+  box-shadow:
+    0 16px 28px rgba(0, 0, 0, 0.78),
+    0 0 26px rgba(250, 204, 21, 0.85),
+    inset 0 0 14px rgba(250, 204, 21, 0.25);
+  z-index: 2;
 }
 
-.cabecera-personaje h3 {
-  font-family: var(--fuente-pixel);
-  font-size: 0.72rem;
-  color: var(--amarillo-padel);
-  margin-bottom: 0.2rem;
+/* Textos internos de cada tarjeta */
+.tarjeta-personaje h3,
+.card-personaje h3 {
+  color: #facc15;
+  font-size: 1.15rem;
+  margin: 0 0 6px 0;
+  text-shadow: 2px 2px 0 #000000;
 }
 
-.cabecera-personaje small {
+.tarjeta-personaje .arquetipo,
+.tarjeta-personaje .subtitulo,
+.card-personaje .arquetipo,
+.card-personaje .subtitulo {
   color: #7dd3fc;
-  font-size: 1.05rem;
-  display: block;
+  font-size: 0.88rem;
+  margin: 0 0 14px 0;
 }
 
-.descripcion-personaje {
-  font-size: 1.1rem;
-  line-height: 1.2;
-  color: #f1f5f9;
-  margin: 0.1rem 0;
+.tarjeta-personaje .descripcion,
+.tarjeta-personaje p,
+.card-personaje .descripcion,
+.card-personaje p {
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0 0 18px 0;
+  flex-grow: 1;
 }
 
-.lista-estadisticas {
-  list-style: none;
+/* Caja de estadísticas 2x2 */
+.stats-personaje,
+.estadisticas-personaje {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.25rem 0.6rem;
-  font-size: 1.1rem;
-  color: var(--texto-claro);
-  background: rgba(0, 0, 0, 0.45);
-  padding: 0.45rem 0.65rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 12px;
+  background: rgba(3, 12, 28, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.28);
   border-radius: 4px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
 }
 
-.lista-estadisticas strong {
-  color: var(--amarillo-padel);
+.stats-personaje span,
+.stats-personaje strong,
+.estadisticas-personaje span,
+.estadisticas-personaje strong {
+  color: #facc15;
 }
 
-.etiqueta-especial {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--borde-suave);
-  padding: 0.35rem 0.55rem;
+/* Caja de golpe especial */
+.golpe-especial {
+  background: rgba(3, 12, 28, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.28);
   border-radius: 4px;
-  font-size: 1.05rem;
-  color: var(--texto-claro);
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  color: #ffffff;
 }
 
-.etiqueta-especial strong {
-  color: var(--amarillo-padel);
+.golpe-especial span,
+.golpe-especial strong {
+  color: #facc15;
 }
 
-.botones-formulario {
+/* Botones inferiores */
+.acciones-seleccion,
+.botones-seleccion {
   display: flex;
   justify-content: center;
-  gap: 1rem;
-  margin-top: 0.15rem;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-.botones-formulario .boton {
-  padding: 0.55rem 0.9rem;
-  font-size: 0.65rem;
+.acciones-seleccion button,
+.botones-seleccion button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #000000;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.acciones-seleccion button:first-child,
+.botones-seleccion button:first-child,
+.btn-volver {
+  background-color: #1e293b;
+  border: 2px solid #cbd5e1;
+}
+
+.acciones-seleccion button:last-child,
+.botones-seleccion button:last-child,
+.btn-confirmar {
+  background-color: #15803d;
+  border: 2px solid #a3e635;
+}
+
+.acciones-seleccion button:hover,
+.botones-seleccion button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.18);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+}
+
+@media (max-width: 900px) {
+  .grid-personajes,
+  .lista-personajes,
+  .contenedor-personajes {
+    grid-template-columns: 1fr;
+  }
 }
