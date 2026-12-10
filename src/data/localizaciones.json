@@ -13,7 +13,7 @@
     "themeClass": "fondo-vestuarios",
     "description": "Taquillas metálicas, bancos de madera y olor a linimento antes de saltar a la pista.",
     "npcId": null,
-    "lootItemId": "pala_basica",
+    "lootItemId": "pala_polivalente",
     "connections": ["recepcion", "pista_central"]
   },
   {

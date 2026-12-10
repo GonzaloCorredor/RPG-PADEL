@@ -161,8 +161,27 @@ function App() {
 
   const recogerObjetoLocalizacion = (localizacion) => {
     if (!localizacion.lootItemId || localizacionesSaqueadas.includes(localizacion.id)) return;
+
+    let idObjetoAEntregar = localizacion.lootItemId;
+
+    if (localizacion.id === "vestuarios" && jugador) {
+      const clase = jugador.className.toLowerCase();
+
+      if (clase.includes("control")) {
+        idObjetoAEntregar = "pala_control";
+      } else if (
+        clase.includes("potencia") ||
+        clase.includes("pegador") ||
+        clase.includes("ataque")
+      ) {
+        idObjetoAEntregar = "pala_potencia";
+      } else {
+        idObjetoAEntregar = "pala_polivalente";
+      }
+    }
+
     setLocalizacionesSaqueadas((prev) => [...prev, localizacion.id]);
-    entregarObjetoPorId(localizacion.lootItemId);
+    entregarObjetoPorId(idObjetoAEntregar);
   };
 
   const equiparObjeto = (objeto) => {

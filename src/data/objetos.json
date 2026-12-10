@@ -1,17 +1,24 @@
 [
-  {
-    "id": "pala_iniciacion",
-    "name": "Pala Fibra Control",
+ {
+    "id": "pala_control",
+    "name": "Pala Redonda Control",
     "category": "Palas",
-    "description": "Pala redonda de punto dulce amplio. Aumenta +4 el Ataque.",
-    "bonus": { "attack": 4, "defense": 0, "speed": 0 }
+    "description": "Punto dulce amplio para colocar globos y bandejas con precisión.",
+    "bonus": { "attack": 2, "defense": 4, "speed": 2 }
   },
   {
-    "id": "pala_carbono",
-    "name": "Pala Carbono 18K Pro",
+    "id": "pala_potencia",
+    "name": "Pala Diamante Potencia",
     "category": "Palas",
-    "description": "Formato diamante de alta salida de bola. Aumenta +9 el Ataque y +2 la Velocidad.",
-    "bonus": { "attack": 9, "defense": 0, "speed": 2 }
+    "description": "Balance alto pensado para remates por tres y víboras agresivas.",
+    "bonus": { "attack": 5, "defense": 1, "speed": 1 }
+  },
+  {
+    "id": "pala_polivalente",
+    "name": "Pala Lágrima Polivalente",
+    "category": "Palas",
+    "description": "Equilibrio perfecto entre salida de bola y manejabilidad en la red.",
+    "bonus": { "attack": 3, "defense": 3, "speed": 3 }
   },
   {
     "id": "overgrip_pro",
