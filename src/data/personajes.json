@@ -2,8 +2,8 @@
   {
     "id": "reves",
     "name": "CARLOS",
-    "role": "Ofensivo / Definición aérea",
-    "description": "Especialista en ganar la red y cerrar puntos con remates por tres. Gran pegada y reflejos, aunque sufre en defensa desde el fondo.",
+    "role": "Ofensivo",
+    "description": "Especialista en ganar la red y ganar puntos con remates por tres.",
     "stats": {
       "hp": 90,
       "attack": 22,
@@ -11,17 +11,17 @@
       "speed": 18
     },
     "special": {
-      "name": "Remate por Tres",
+      "name": "Remate",
       "multiplier": 1.5,
       "power": 30,
-      "description": "Remate potente que saca la bola por tres metros."
+      "description": "Remate potente que saca la bola."
     }
   },
   {
     "id": "drive",
     "name": "GONZALO",
-    "role": "Control / Globo y pared",
-    "description": "Jugador paciente que desgasta al rival desde el fondo de pista. Aguanta intercambios largos gracias a su resistencia y salida de pared.",
+    "role": "Control",
+    "description": "Jugador paciente que desgasta al rival desde el fondo de pista.",
     "stats": {
       "hp": 115,
       "attack": 15,
@@ -29,7 +29,7 @@
       "speed": 13
     },
     "special": {
-      "name": "Chiquita al Pie",
+      "name": "Chiquita",
       "multiplier": 1.4,
       "power": 25,
       "description": "Bola baja a los pies que fuerza el error del rival."
@@ -38,7 +38,7 @@
   {
     "id": "todoterreno",
     "name": "JOSE",
-    "role": "Equilibrio / Cobertura total",
+    "role": "Equilibrio",
     "description": "Se adapta a cualquier ritmo de partido. Su velocidad superior le permite llegar a bolas imposibles y golpear primero en casi cada turno.",
     "stats": {
       "hp": 100,
@@ -47,10 +47,10 @@
       "speed": 22
     },
     "special": {
-      "name": "Víbora Cruzada",
+      "name": "Víbora",
       "multiplier": 1.45,
       "power": 28,
-      "description": "Golpe cortado lateral con efecto venenoso."
+      "description": "Golpe cortado lateral con efecto."
     }
   }
 ]
