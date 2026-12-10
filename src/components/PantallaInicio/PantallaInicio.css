@@ -1,0 +1,58 @@
+.pantalla-inicio {
+  background: radial-gradient(circle at center, #1e3a8a 0%, #090d16 100%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  flex: 1;
+}
+
+.caja-logo {
+  background: linear-gradient(180deg, #003380 0%, #001133 100%);
+  border: 3px solid #ffffff;
+  outline: 3px solid #000000;
+  box-shadow: inset 0 0 0 2px #3b82f6, 0 8px 0 rgba(0, 0, 0, 0.65);
+  padding: 2.5rem 2rem;
+  border-radius: 6px;
+  max-width: 720px;
+  width: 92%;
+  margin: 0 auto;
+  color: #ffffff;
+}
+
+.etiqueta-logo {
+  display: inline-block;
+  background: #ccff00;
+  color: #090d16;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.65rem;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid #000000;
+  border-radius: 4px;
+}
+
+.titulo-juego {
+  font-family: "Press Start 2P", monospace;
+  font-size: 1.9rem;
+  margin: 1.3rem 0 0.8rem;
+  color: #ccff00;
+  text-shadow: 3px 3px 0 #000000;
+}
+
+.subtitulo {
+  color: #ffffff;
+  font-family: "VT323", monospace;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+
+.acciones-inicio {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}

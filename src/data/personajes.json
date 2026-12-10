@@ -1,0 +1,53 @@
+[
+  {
+    "id": "reves",
+    "name": "Pegador de Revés",
+    "role": "Ofensivo / Definición aérea",
+    "description": "Especialista en ganar la red y cerrar puntos con remates por tres. Gran pegada y reflejos, aunque sufre en defensa desde el fondo.",
+    "stats": {
+      "hp": 90,
+      "maxHp": 90,
+      "attack": 22,
+      "defense": 10,
+      "speed": 18
+    },
+    "special": {
+      "name": "Remate por Tres",
+      "multiplier": 1.65
+    }
+  },
+  {
+    "id": "drive",
+    "name": "Estratega de Drive",
+    "role": "Control / Globo y pared",
+    "description": "Jugador paciente que desgasta al rival desde el fondo de pista. Aguanta intercambios largos gracias a su resistencia y salida de pared.",
+    "stats": {
+      "hp": 115,
+      "maxHp": 115,
+      "attack": 15,
+      "defense": 20,
+      "speed": 13
+    },
+    "special": {
+      "name": "Chiquita al Pie",
+      "multiplier": 1.4
+    }
+  },
+  {
+    "id": "todoterreno",
+    "name": "Todoterreno",
+    "role": "Equilibrio / Cobertura total",
+    "description": "Se adapta a cualquier ritmo de partido. Su velocidad superior le permite llegar a bolas imposibles y golpear primero en casi cada turno.",
+    "stats": {
+      "hp": 100,
+      "maxHp": 100,
+      "attack": 18,
+      "defense": 15,
+      "speed": 22
+    },
+    "special": {
+      "name": "Víbora Cruzada",
+      "multiplier": 1.5
+    }
+  }
+]

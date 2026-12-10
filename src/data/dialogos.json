@@ -1,0 +1,70 @@
+{
+  "entrenador_paco": {
+    "id": "entrenador_paco",
+    "name": "Entrenador Paco",
+    "role": "Director Técnico del Club",
+    "greeting": "¡Buenas! Hoy hay mucho nivel en la pista central. ¿Cómo prefieres preparar tu partido?",
+    "completedText": "Ya tienes el brazo caliente. Entra en la Pista Central y demuestra lo que sabes.",
+    "flagRequired": "habloConEntrenador",
+    "options": [
+      {
+        "label": "Calentar voleas y bandeja en pista auxiliar",
+        "response": "¡Esa es la actitud! Te veo fino de muñeca. Toma este Overgrip Perforado para mejorar tu agarre y reflejos.",
+        "rewardItemId": "overgrip_pro",
+        "statBoost": { "attack": 2 },
+        "setFlag": "habloConEntrenador"
+      },
+      {
+        "label": "Entrar a jugar en frío sin calentar",
+        "response": "Arriesgado... Al menos llévate esta barrita energética por si te quedas sin fuelle en el tercer set.",
+        "rewardItemId": "barrita",
+        "statBoost": null,
+        "setFlag": "habloConEntrenador"
+      }
+    ]
+  },
+  "camarera_sara": {
+    "id": "camarera_sara",
+    "name": "Sara",
+    "role": "Encargada de Cafetería",
+    "greeting": "¡Hola! Te veo cara de ir a jugar un tie-break intenso. ¿Qué te pongo antes de entrar?",
+    "completedText": "¡Mucho ánimo en la pista! Si ganas el torneo, la siguiente ronda invita la casa.",
+    "flagRequired": "habloConSara",
+    "options": [
+      {
+        "label": "Pedir una Bebida Isotónica fría",
+        "response": "Aquí tienes, guárdala en el paletero para recuperarte en mitad del partido.",
+        "rewardItemId": "isotonica",
+        "statBoost": null,
+        "setFlag": "habloConSara"
+      },
+      {
+        "label": "Pedir consejo sobre los rivales del club",
+        "response": "Carlos lo devuelve todo por alto; ten paciencia y defiende bien. Toma esta muñequera que se dejó un profe.",
+        "rewardItemId": "munequera",
+        "statBoost": { "defense": 2 },
+        "setFlag": "habloConSara"
+      }
+    ]
+  },
+  "juez_arbitro": {
+    "id": "juez_arbitro",
+    "name": "Juez Árbitro",
+    "role": "Federación de Pádel",
+    "greeting": "La pista está lista. Elige qué partido oficial quieres disputar ahora mismo:",
+    "completedText": "El marcador está listo para un nuevo encuentro.",
+    "flagRequired": null,
+    "options": [
+      {
+        "label": "Partido Amistoso vs. Carlos 'El Muro'",
+        "response": "¡Pelotas nuevas! Comienza el partido contra Carlos.",
+        "startBattleEnemyId": "rival_amateur"
+      },
+      {
+        "label": "Final del Torneo vs. Martín 'Víbora' (Jefe)",
+        "response": "¡Máxima expectación en la grada! Empieza la final contra Martín.",
+        "startBattleEnemyId": "campeon_club"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "rival_amateur",
+    "name": "Carlos",
+    "title": "Semifinalista del Club",
+    "description": "Veterano incansable que devuelve cada bola con globos profundos al cristal.",
+    "stats": {
+      "hp": 85,
+      "maxHp": 85,
+      "attack": 15,
+      "defense": 14,
+      "speed": 14
+    },
+    "rewardItemId": "pala_carbono"
+  },
+  {
+    "id": "campeon_club",
+    "name": "Martín",
+    "title": "Campeón Absoluto",
+    "description": "Cabeza de serie número 1. Su víbora corta rasante no perdona ni una bola flotante.",
+    "stats": {
+      "hp": 135,
+      "maxHp": 135,
+      "attack": 25,
+      "defense": 17,
+      "speed": 20
+    },
+    "rewardItemId": "isotonica"
+  }
+]

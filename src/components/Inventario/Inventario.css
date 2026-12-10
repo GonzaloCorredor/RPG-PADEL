@@ -1,0 +1,77 @@
+.ventana-inventario .cabecera-modal h2 {
+  font-size: 0.92rem;
+  color: var(--tennis-yellow);
+}
+
+.resumen-estadisticas {
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.9rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1.1rem;
+}
+
+.resumen-estadisticas h3 {
+  font-size: 0.78rem;
+  color: #7dd3fc;
+  margin-bottom: 0.5rem;
+}
+
+.pildoras-estadisticas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 1.3rem;
+}
+
+.pildoras-estadisticas span {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.seccion-categoria {
+  margin-bottom: 1.1rem;
+}
+
+.seccion-categoria h4 {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  color: var(--tennis-yellow);
+  margin-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 0.3rem;
+}
+
+.fila-objeto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.75rem 0.9rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.fila-objeto strong {
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.fila-objeto p {
+  font-size: 1.15rem;
+  color: #cbd5e1;
+}
+
+.fila-objeto.equipado {
+  border: 2px solid var(--tennis-yellow);
+  background: rgba(204, 255, 0, 0.08);
+}
+
+.categoria-vacia {
+  font-size: 1.2rem;
+  color: #94a3b8;
+  font-style: italic;
+}

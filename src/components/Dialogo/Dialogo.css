@@ -1,0 +1,67 @@
+.cabecera-npc {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.avatar-npc {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #060911;
+  border: 2px solid var(--tennis-yellow);
+  border-radius: 4px;
+  font-family: var(--font-pixel);
+  font-size: 1.25rem;
+  color: var(--tennis-yellow);
+}
+
+.cabecera-npc h3 {
+  font-size: 0.88rem;
+  color: var(--tennis-yellow);
+  margin-bottom: 0.2rem;
+}
+
+.cabecera-npc small {
+  color: #cbd5e1;
+  font-size: 1.2rem;
+}
+
+.cuerpo-dialogo {
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1.1rem;
+}
+
+.texto-dialogo {
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.opciones-dialogo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.boton-eleccion {
+  background: #0f2952;
+  color: #ffffff;
+  text-align: left;
+  font-family: var(--font-retro);
+  font-size: 1.4rem;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.boton-eleccion:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: var(--tennis-yellow);
+  color: var(--tennis-yellow);
+}

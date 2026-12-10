@@ -1,0 +1,191 @@
+.exploracion-jrpg {
+  gap: 0.75rem;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.barra-cabecera-lugar {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: #060911;
+  border: 2px solid #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+}
+
+.titulo-lugar {
+  font-family: var(--fuente-pixel);
+  font-size: 0.75rem;
+  color: #ffffff;
+}
+
+.contador-trofeos {
+  font-family: var(--fuente-pixel);
+  font-size: 0.68rem;
+  color: var(--amarillo-padel);
+}
+
+/* Visor central del escenario a pantalla completa */
+.visor-escenario {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 3px solid #ffffff;
+  border-radius: 6px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+  overflow: hidden;
+}
+
+.fondo-recepcion {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.35)),
+    url("/recepcion.png"),
+    repeating-linear-gradient(45deg, #1e3a8a 0 24px, #0f172a 24px 48px);
+}
+
+.fondo-vestuarios {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.35)),
+    url("/vestuarios.png"),
+    repeating-linear-gradient(90deg, #1d4ed8 0 40px, #1e293b 40px 80px);
+}
+
+.fondo-bar {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.35)),
+    url("/bar.png"),
+    radial-gradient(circle, #1e3a8a, #090d16);
+}
+
+.fondo-pista {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.35)),
+    url("/pista.png"),
+    linear-gradient(180deg, #0369a1, #1e3a8a);
+}
+
+.cartel-escenario {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  background: #060911;
+  border: 2px solid #ffffff;
+  padding: 0.35rem 0.75rem;
+  font-family: var(--fuente-pixel);
+  font-size: 0.62rem;
+  color: var(--amarillo-padel);
+}
+
+/* Botón interactivo del NPC en pantalla */
+.boton-personaje-escena {
+  background: linear-gradient(180deg, rgba(0, 51, 128, 0.94), rgba(0, 17, 51, 0.96));
+  border: 3px solid #ffffff;
+  outline: 2px solid #000000;
+  border-radius: 6px;
+  padding: 0.85rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  color: #ffffff;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.boton-personaje-escena:hover {
+  transform: scale(1.06);
+  border-color: var(--amarillo-padel);
+}
+
+.figura-personaje {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1e3a8a;
+  border: 2px solid var(--amarillo-padel);
+  border-radius: 4px;
+  font-family: var(--fuente-pixel);
+  font-size: 1.2rem;
+  color: var(--amarillo-padel);
+}
+
+.nombre-personaje {
+  font-family: var(--fuente-pixel);
+  font-size: 0.62rem;
+  color: #ffffff;
+}
+
+/* Caja inferior de narración y acciones */
+.caja-dialogo-inferior {
+  flex-shrink: 0;
+  padding: 0.85rem 1.15rem;
+  width: 100%;
+  color: #ffffff;
+}
+
+.linea-narrador {
+  font-size: 1.3rem;
+  line-height: 1.25;
+  margin-bottom: 0.7rem;
+  color: #ffffff;
+}
+
+.etiqueta-hablante {
+  color: var(--amarillo-padel);
+  font-weight: bold;
+}
+
+.fila-comandos-jrpg {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  border-top: 2px solid rgba(255, 255, 255, 0.25);
+  padding-top: 0.6rem;
+}
+
+.grupo-comandos-jrpg,
+.grupo-navegacion-jrpg {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.boton-opcion-jrpg {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: var(--fuente-retro);
+  font-size: 1.35rem;
+  cursor: pointer;
+  padding: 0.15rem 0.35rem;
+  transition: color 0.15s ease, transform 0.1s ease;
+}
+
+.boton-opcion-jrpg:hover:not(:disabled) {
+  color: var(--amarillo-padel);
+  transform: translateX(4px);
+}
+
+.boton-opcion-jrpg:disabled {
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.boton-opcion-jrpg.enlace-navegacion {
+  color: #7dd3fc;
+}
+
+.boton-opcion-jrpg.enlace-navegacion:hover {
+  color: var(--amarillo-padel);
+}
