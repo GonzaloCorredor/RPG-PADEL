@@ -24,7 +24,8 @@
     ]
   },
 "camarera_sara": {
-    "npcName": "Sara (Camarera)",
+    "id": "camarera_sara",
+    "name": "Sara (Camarera)",
     "text": "¿Qué te pongo de la barra?",
     "options": [
       {
