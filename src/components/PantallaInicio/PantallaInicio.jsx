@@ -5,10 +5,7 @@ const PantallaInicio = ({ onNuevaPartida, hayPartidaGuardada, onContinuar }) => 
     <div className="pantalla pantalla-inicio">
       <div className="caja-logo">
         <span className="etiqueta-logo">RPG DE PÁDEL POR TURNOS</span>
-        <h1 className="titulo-juego">REACT-PADEL QUEST</h1>
-        <p className="subtitulo">
-          Domina la red, gestiona tu equipo y conquista la Pista Central.
-        </p>
+        <h1 className="titulo-juego">RPG PADEL</h1>
       </div>
 
       <div className="acciones-inicio">
