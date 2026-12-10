@@ -27,7 +27,6 @@ const SeleccionPersonaje = ({ onConfirmar, onVolver }) => {
           <input
             id="nombreJugador"
             type="text"
-            placeholder="Ej. Gonzalo"
             value={nombreJugador}
             onChange={(e) => {
               setNombreJugador(e.target.value);
