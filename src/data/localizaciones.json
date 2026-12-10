@@ -29,7 +29,7 @@
   },
   {
     "id": "pista_central",
-    "name": "Pista Central (Moqueta Azul)",
+    "name": "Pista Central",
     "themeClass": "fondo-pista",
     "description": "Cristales limpios, focos LED encendidos y marcador a cero. El juez árbitro espera junto a la red para iniciar el encuentro.",
     "npcId": "juez_arbitro",

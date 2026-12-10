@@ -23,12 +23,11 @@ const PantallaExploracion = ({
           {localizacion.name.toUpperCase()}
         </span>
         <span className="contador-trofeos">
-          Rivales derrotados: {rivalesDerrotados.length}/2
+          Rivales derrotados: {rivalesDerrotados.length}
         </span>
       </div>
 
       <div className={`visor-escenario ${localizacion.themeClass}`}>
-        <div className="cartel-escenario">{localizacion.name}</div>
         {npc && (
           <button
             className="boton-personaje-escena"
