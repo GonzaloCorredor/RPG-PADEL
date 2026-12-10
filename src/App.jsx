@@ -159,26 +159,36 @@ function App() {
     }
   };
 
+  const obtenerPalaPorJugador = (datosJugador) => {
+    const clase = (datosJugador?.className || "").toLowerCase();
+
+    // 1. Perfil de control / colocación
+    if (clase.includes("control") || clase.includes("táctic") || clase.includes("tactic")) {
+      return "pala_control";
+    }
+
+    // 2. Perfil ofensivo / rematador / pegador
+    if (
+      clase.includes("potencia") ||
+      clase.includes("pegador") ||
+      clase.includes("ataque") ||
+      clase.includes("ofensiv") ||
+      clase.includes("remat")
+    ) {
+      return "pala_potencia";
+    }
+
+    // 3. Tercer perfil (velocidad / agilidad / defensivo / contraataque)
+    return "pala_polivalente";
+  };
+
   const recogerObjetoLocalizacion = (localizacion) => {
     if (!localizacion.lootItemId || localizacionesSaqueadas.includes(localizacion.id)) return;
 
-    let idObjetoAEntregar = localizacion.lootItemId;
-
-    if (localizacion.id === "vestuarios" && jugador) {
-      const clase = jugador.className.toLowerCase();
-
-      if (clase.includes("control")) {
-        idObjetoAEntregar = "pala_control";
-      } else if (
-        clase.includes("potencia") ||
-        clase.includes("pegador") ||
-        clase.includes("ataque")
-      ) {
-        idObjetoAEntregar = "pala_potencia";
-      } else {
-        idObjetoAEntregar = "pala_polivalente";
-      }
-    }
+    const idObjetoAEntregar =
+      localizacion.id === "vestuarios" && jugador
+        ? obtenerPalaPorJugador(jugador)
+        : localizacion.lootItemId;
 
     setLocalizacionesSaqueadas((prev) => [...prev, localizacion.id]);
     entregarObjetoPorId(idObjetoAEntregar);
