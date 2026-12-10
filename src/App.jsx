@@ -6,7 +6,7 @@ import rivalesDatos from "./data/rivales.json";
 
 import PantallaInicio from "./components/PantallaInicio/PantallaInicio";
 import SeleccionPersonaje from "./components/SeleccionPersonaje/SeleccionPersonaje";
-import PantallaExploracion from "./components/PantallaExploracion/PantallaExploracion";
+import PantallaExploracion from "./components/PantallaExporacion/PantallaExploracion";
 import Dialogo from "./components/Dialogo/Dialogo";
 import Inventario from "./components/Inventario/Inventario";
 import PantallaCombate from "./components/PantallaCombate/PantallaCombate";
