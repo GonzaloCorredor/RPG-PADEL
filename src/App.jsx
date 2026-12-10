@@ -11,7 +11,7 @@ import Dialogo from "./components/Dialogo/Dialogo";
 import Inventario from "./components/Inventario/Inventario";
 import PantallaCombate from "./components/PantallaCombate/PantallaCombate";
 
-const CLAVE_GUARDADO = "react_padel_quest_save";
+const CLAVE_GUARDADO = "rpg-padel-save";
 
 function App() {
   const [pantalla, setPantalla] = useState("inicio");
