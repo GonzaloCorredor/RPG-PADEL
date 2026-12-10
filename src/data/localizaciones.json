@@ -1,35 +1,47 @@
 [
   {
     "id": "recepcion",
-    "name": "Recepción y Pistas Auxiliares",
+    "name": "Recepción del Club",
     "themeClass": "fondo-recepcion",
-    "description": "El punto de encuentro del club. El sonido de las bolas rebotando en el cristal resuena por todo el recinto.",
+    "description": "El punto de encuentro del Club Pádel Nebrija. El tablón anuncia los partidos del torneo de hoy y el entrenador observa a los jugadores.",
     "npcId": "entrenador_paco",
+    "lootItemId": null,
     "connections": ["vestuarios", "bar", "pista_central"]
   },
   {
     "id": "vestuarios",
     "name": "Vestuarios",
     "themeClass": "fondo-vestuarios",
-    "description": "Taquillas metálicas, bancos de madera y olor a linimento antes de saltar a la pista.",
+    "description": "Huele a pelota nueva y reflex. Hay taquillas metálicas y bancos de madera donde preparar el material antes de saltar a pista.",
     "npcId": null,
-    "lootItemId": "agua",
+    "lootItemId": "pala_iniciacion",
+    "lootText": "Has revisado tu taquilla asignada y encontraste una Pala Fibra Control.",
     "connections": ["recepcion", "pista_central"]
   },
   {
-    "id": "bar",
-    "name": "Cafetería y Terraza",
-    "themeClass": "fondo-bar",
-    "description": "Desde la cristalera se ven todas las pistas indoor. Los jugadores comentan las jugadas mientras reponen fuerzas.",
-    "npcId": "camarera_sara",
-    "connections": ["recepcion", "pista_central"]
-  },
+  "id": "bar",
+  "name": "Cafetería y Terraza",
+  "themeClass": "fondo-bar",
+  "description": "Desde la cristalera se ven todas las pistas indoor. Los jugadores comentan las jugadas mientras reponen fuerzas.",
+  "npcId": "camarera_sara",
+  "lootItemId": "red-bull",
+  "lootItems": [
+    "red-bull",
+    "cafe",
+    "cafe",
+    "cerveza",
+    "cerveza",
+    "cerveza"
+  ],
+  "connections": ["recepcion", "pista_central"]
+},
   {
     "id": "pista_central",
     "name": "Pista Central",
     "themeClass": "fondo-pista",
-    "description": "Moqueta azul recién cepillada, focos LED al máximo y gradas listas para los partidos oficiales.",
+    "description": "Cristales limpios, focos LED encendidos y marcador a cero. El juez árbitro espera junto a la red para iniciar el encuentro.",
     "npcId": "juez_arbitro",
+    "lootItemId": null,
     "connections": ["recepcion", "vestuarios", "bar"]
   }
 ]

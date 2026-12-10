@@ -1,33 +1,20 @@
+import localizacionesDatos from "../../data/localizaciones.json";
+import dialogosDatos from "../../data/dialogos.json";
 import "./PantallaExploracion.css";
 
 const PantallaExploracion = ({
-  localizacion,
-  localizaciones = [],
-  npc,
-  rivalesDerrotados = [],
-  decisiones = {},
-  lootRecogido = false,
-  onCambiarLocalizacion,
+  idLocalizacionActual,
   onMover,
   onAbrirDialogo,
   onRecogerObjeto,
+  localizacionesSaqueadas,
+  rivalesDerrotados,
 }) => {
-  if (!localizacion) return null;
-
-  const taquillaYaRevisada = Boolean(
-    lootRecogido ||
-      decisiones?.taquillaRevisada ||
-      decisiones?.[`loot_${localizacion.id}`] ||
-      (localizacion.lootItemId && decisiones?.[localizacion.lootItemId])
+  const localizacion = localizacionesDatos.find(
+    (loc) => loc.id === idLocalizacionActual
   );
-
-  const manejarNavegacion = (idDestino) => {
-    if (onCambiarLocalizacion) {
-      onCambiarLocalizacion(idDestino);
-    } else if (onMover) {
-      onMover(idDestino);
-    }
-  };
+  const npc = localizacion.npcId ? dialogosDatos[localizacion.npcId] : null;
+  const yaRevisada = localizacionesSaqueadas.includes(localizacion.id);
 
   return (
     <div className="pantalla exploracion-jrpg">
@@ -54,40 +41,49 @@ const PantallaExploracion = ({
       </div>
 
       <div className="ventana-jrpg caja-dialogo-inferior">
-        <p className="linea-narrador">{localizacion.description}</p>
+        <p className="linea-narrador">
+          <span className="etiqueta-hablante">[{localizacion.name.toUpperCase()}]:</span>{" "}
+          {localizacion.description}
+        </p>
 
-        {localizacion.id === "vestuarios" && localizacion.lootItemId && (
-          <div className="bloque-taquilla-vestuarios">
-            {taquillaYaRevisada ? (
-              <p className="texto-completado">[Completado] Taquilla revisada</p>
-            ) : (
+        <div className="fila-comandos-jrpg">
+          <div className="grupo-comandos-jrpg">
+            {npc && (
               <button
-                className="boton-accion-jrpg"
-                onClick={() =>
-                  onRecogerObjeto && onRecogerObjeto(localizacion.lootItemId)
-                }
+                className="boton-opcion-jrpg"
+                onClick={() => onAbrirDialogo(npc.id)}
               >
-                Revisar taquilla
+                &gt; Hablar con {npc.name}
+              </button>
+            )}
+
+            {localizacion.lootItemId && (
+              <button
+                className="boton-opcion-jrpg"
+                disabled={yaRevisada}
+                onClick={() => onRecogerObjeto(localizacion)}
+              >
+                {yaRevisada
+                  ? "[Completado] Taquilla revisada"
+                  : "> Revisar taquilla abierta"}
               </button>
             )}
           </div>
-        )}
 
-        <div className="barra-navegacion-salas">
-          {(localizacion.connections || []).map((idDestino) => {
-            const salaDestino = localizaciones.find(
-              (loc) => loc.id === idDestino
-            );
-            return (
-              <button
-                key={idDestino}
-                className="boton-navegacion-jrpg"
-                onClick={() => manejarNavegacion(idDestino)}
-              >
-                Ir a {salaDestino ? salaDestino.name : idDestino}
-              </button>
-            );
-          })}
+          <div className="grupo-navegacion-jrpg">
+            {localizacion.connections.map((destinoId) => {
+              const destino = localizacionesDatos.find((l) => l.id === destinoId);
+              return (
+                <button
+                  key={destinoId}
+                  className="boton-opcion-jrpg enlace-navegacion"
+                  onClick={() => onMover(destinoId)}
+                >
+                  Ir a {destino.name} -&gt;
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>
