@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./Inventario.css";
 
 const CATEGORIAS = ["Palas", "Accesorios", "Consumibles"];
@@ -11,8 +12,26 @@ const Inventario = ({
   onUsarConsumible,
   onCerrar,
 }) => {
+  const [mensajeAviso, setMensajeAviso] = useState("");
+
+  const manejarTomar = (idx) => {
+    if (estadisticasTotales.hp >= estadisticasTotales.maxHp) {
+      setMensajeAviso("No puedes, ya tienes la vida al máximo");
+      setTimeout(() => {
+        setMensajeAviso("");
+      }, 3000);
+      return;
+    }
+
+    onUsarConsumible(idx);
+  };
+
   return (
     <div className="fondo-modal">
+      {mensajeAviso && (
+        <div className="toast-vida-maxima">{mensajeAviso}</div>
+      )}
+
       <div className="caja-modal ventana-inventario">
         <div className="cabecera-modal">
           <h2>Paletero y Estadísticas</h2>
@@ -66,7 +85,7 @@ const Inventario = ({
                           {item.category === "Consumibles" ? (
                             <button
                               className="boton boton-pequeno boton-exito"
-                              onClick={() => onUsarConsumible(idx)}
+                              onClick={() => manejarTomar(idx)}
                             >
                               Tomar
                             </button>
