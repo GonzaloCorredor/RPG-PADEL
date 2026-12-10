@@ -167,20 +167,30 @@ function App() {
     mostrarAviso(`Has equipado: ${objeto.name}`);
   };
 
-  const usarConsumible = (indiceInventario) => {
+ const usarConsumible = (indiceInventario) => {
     const objeto = inventario[indiceInventario];
     if (!objeto || !objeto.heal) return;
+
+    const cambioVelocidad = objeto.speed || 0;
 
     setJugador((prev) => ({
       ...prev,
       stats: {
         ...prev.stats,
         hp: Math.min(prev.stats.maxHp, prev.stats.hp + objeto.heal),
+        speed: Math.max(1, prev.stats.speed + cambioVelocidad),
       },
     }));
 
     setInventario((prev) => prev.filter((_, idx) => idx !== indiceInventario));
-    mostrarAviso(`Recuperaste +${objeto.heal} de resistencia.`);
+
+    if (cambioVelocidad < 0) {
+      mostrarAviso(
+        `Tomaste ${objeto.name}: +${objeto.heal} Vida y ${cambioVelocidad} Velocidad.`
+      );
+    } else {
+      mostrarAviso(`Recuperaste +${objeto.heal} de resistencia.`);
+    }
   };
 
   const finalizarCombate = (resultado, datosRival) => {
