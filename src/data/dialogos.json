@@ -23,48 +23,51 @@
       }
     ]
   },
-"camarera_sara": {
+  "camarera_sara": {
     "id": "camarera_sara",
     "name": "Sara (Camarera)",
-    "text": "¿Qué te pongo de la barra?",
+    "role": "Cafetería y Terraza",
+    "greeting": "¿Qué te pongo de la barra?",
+    "completedText": "Ya te has llevado todas las bebidas que quedaban en la barra.",
+    "flagRequired": null,
     "options": [
       {
-        "text": "Coger RedBull (+40 Vida)",
+        "label": "Coger RedBull (+40 Vida)",
         "response": "Aquí tienes el RedBull bien frío.",
         "rewardItemId": "red-bull",
         "setFlag": "bar_redbull_1",
         "hideIfFlag": "bar_redbull_1"
       },
       {
-        "text": "Coger Café (+10 Vida)",
+        "label": "Coger Café (+10 Vida)",
         "response": "Un café cargado listo para llevar.",
         "rewardItemId": "cafe",
         "setFlag": "bar_cafe_1",
         "hideIfFlag": "bar_cafe_1"
       },
       {
-        "text": "Coger Café (+10 Vida)",
+        "label": "Coger Café (+10 Vida)",
         "response": "Segundo café listo para llevar.",
         "rewardItemId": "cafe",
         "setFlag": "bar_cafe_2",
         "hideIfFlag": "bar_cafe_2"
       },
       {
-        "text": "Coger Cerveza (+2 Vida / -4 Vel)",
+        "label": "Coger Cerveza (+2 Vida / -4 Vel)",
         "response": "Primera caña fresquita al paletero.",
         "rewardItemId": "cerveza",
         "setFlag": "bar_cerveza_1",
         "hideIfFlag": "bar_cerveza_1"
       },
       {
-        "text": "Coger Cerveza (+2 Vida / -4 Vel)",
+        "label": "Coger Cerveza (+2 Vida / -4 Vel)",
         "response": "Segunda caña fresquita al paletero.",
         "rewardItemId": "cerveza",
         "setFlag": "bar_cerveza_2",
         "hideIfFlag": "bar_cerveza_2"
       },
       {
-        "text": "Coger Cerveza (+2 Vida / -4 Vel)",
+        "label": "Coger Cerveza (+2 Vida / -4 Vel)",
         "response": "Tercera caña fresquita. Ya no quedan más.",
         "rewardItemId": "cerveza",
         "setFlag": "bar_cerveza_3",

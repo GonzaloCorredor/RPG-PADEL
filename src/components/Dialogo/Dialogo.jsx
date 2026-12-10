@@ -1,73 +1,76 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Dialogo.css";
 
-const Dialogo = ({ dialogo, decisiones, onElegirOpcion, onCerrar }) => {
-  const [textoResultado, setTextoResultado] = useState(null);
-  const [idCombatePendiente, setIdCombatePendiente] = useState(null);
+export default function Dialogo({
+  dialogo,
+  decisiones = {},
+  onElegirOpcion,
+  onCerrar,
+}) {
+  const [respuesta, setRespuesta] = useState("");
 
-  const yaCompletado =
-    dialogo.flagRequired && decisiones[dialogo.flagRequired];
+  useEffect(() => {
+    setRespuesta("");
+  }, [dialogo?.id]);
 
-  const manejarEleccion = (opcion) => {
-    setTextoResultado(opcion.response);
-    if (opcion.startBattleEnemyId) {
-      setIdCombatePendiente(opcion.startBattleEnemyId);
+  if (!dialogo) return null;
+
+  const opcionesDisponibles = (dialogo.options || []).filter(
+    (opcion) => !opcion.hideIfFlag || !decisiones[opcion.hideIfFlag]
+  );
+
+  const estaCompletado =
+    Boolean(dialogo.flagRequired && decisiones[dialogo.flagRequired]) ||
+    ((dialogo.options?.length || 0) > 0 && opcionesDisponibles.length === 0);
+
+  const textoMostrado =
+    respuesta ||
+    (estaCompletado
+      ? dialogo.completedText || dialogo.greeting
+      : dialogo.greeting);
+
+  const manejarClicOpcion = (opcion) => {
+    if (opcion.response) {
+      setRespuesta(opcion.response);
     }
-    onElegirOpcion(opcion);
+    if (onElegirOpcion) {
+      onElegirOpcion(opcion);
+    }
   };
 
   return (
-    <div className="fondo-modal">
-      <div className="caja-modal ventana-dialogo">
-        <div className="cabecera-npc">
-          <span className="avatar-npc">{dialogo.name.charAt(0)}</span>
-          <div>
-            <h3>{dialogo.name}</h3>
-            <small>{dialogo.role}</small>
+    <div className="fondo-modal-dialogo">
+      <div className="ventana-jrpg caja-dialogo-modal">
+        <div className="cabecera-npc-dialogo">
+          <strong>{dialogo.name}</strong>
+          {dialogo.role && <span> — {dialogo.role}</span>}
+        </div>
+
+        <div className="cuadro-texto-dialogo">
+          <p>"{textoMostrado}"</p>
+        </div>
+
+        {!estaCompletado && opcionesDisponibles.length > 0 && (
+          <div className="lista-opciones-dialogo">
+            {opcionesDisponibles.map((opcion, idx) => (
+              <button
+                key={`${opcion.label}-${idx}`}
+                className="boton-opcion-dialogo"
+                onClick={() => manejarClicOpcion(opcion)}
+              >
+                &gt; {opcion.label}
+              </button>
+            ))}
           </div>
-        </div>
+        )}
 
-        <div className="cuerpo-dialogo">
-          {textoResultado ? (
-            <p className="texto-dialogo">"{textoResultado}"</p>
-          ) : yaCompletado ? (
-            <p className="texto-dialogo">"{dialogo.completedText}"</p>
-          ) : (
-            <p className="texto-dialogo">"{dialogo.greeting}"</p>
-          )}
-        </div>
-
-        <div className="opciones-dialogo">
-          {!textoResultado && !yaCompletado && (
-            <>
-              {dialogo.options.map((opt, index) => (
-                <button
-                  key={index}
-                  className="boton boton-eleccion"
-                  onClick={() => manejarEleccion(opt)}
-                >
-                  &gt; {opt.label}
-                </button>
-              ))}
-            </>
-          )}
-
-          {idCombatePendiente ? (
-            <button
-              className="boton boton-peligro"
-              onClick={() => onCerrar(idCombatePendiente)}
-            >
-              Saltar a pista ahora
-            </button>
-          ) : (
-            <button className="boton boton-secundario" onClick={() => onCerrar(null)}>
-              Cerrar conversación
-            </button>
-          )}
-        </div>
+        <button
+          className="boton-cerrar-dialogo"
+          onClick={onCerrar}
+        >
+          Cerrar conversación
+        </button>
       </div>
     </div>
   );
-};
-
-export default Dialogo;
+}
