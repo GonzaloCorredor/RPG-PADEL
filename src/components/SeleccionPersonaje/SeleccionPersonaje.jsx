@@ -19,7 +19,7 @@ const SeleccionPersonaje = ({ onConfirmar, onVolver }) => {
 
   return (
     <div className="pantalla pantalla-seleccion">
-      <h2>Ficha de Jugador</h2>
+      <h2>SELECCIONAR JUGADOR</h2>
 
       <form onSubmit={manejarEnvio} className="formulario-seleccion">
         <div className="grupo-entrada">
