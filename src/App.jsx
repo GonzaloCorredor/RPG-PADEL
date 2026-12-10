@@ -215,7 +215,7 @@ function App() {
               <strong>{jugador.name}</strong>
             </span>
             <span className="hud-vida">
-              HP: {estadisticasTotales.hp}/{estadisticasTotales.maxHp}
+              HP: {estadisticasTotales.hp}
             </span>
             <span className="hud-mini-estadisticas">
               ATQ: {estadisticasTotales.attack} | DEF: {estadisticasTotales.defense} | VEL: {estadisticasTotales.speed}
