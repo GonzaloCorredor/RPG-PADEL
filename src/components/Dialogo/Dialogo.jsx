@@ -8,9 +8,11 @@ export default function Dialogo({
   onCerrar,
 }) {
   const [respuesta, setRespuesta] = useState("");
+  const [enemigoCombate, setEnemigoCombate] = useState(null);
 
   useEffect(() => {
     setRespuesta("");
+    setEnemigoCombate(null);
   }, [dialogo?.id]);
 
   if (!dialogo) return null;
@@ -32,6 +34,9 @@ export default function Dialogo({
   const manejarClicOpcion = (opcion) => {
     if (opcion.response) {
       setRespuesta(opcion.response);
+    }
+    if (opcion.startBattleEnemyId) {
+      setEnemigoCombate(opcion.startBattleEnemyId);
     }
     if (onElegirOpcion) {
       onElegirOpcion(opcion);
@@ -66,7 +71,7 @@ export default function Dialogo({
 
         <button
           className="boton-cerrar-dialogo"
-          onClick={onCerrar}
+          onClick={() => onCerrar && onCerrar(enemigoCombate)}
         >
           Cerrar conversación
         </button>
