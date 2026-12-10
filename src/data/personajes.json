@@ -1,35 +1,56 @@
 [
   {
     "id": "reves",
-    "nombre": "CARLOS",
-    "arquetipo": "Ofensivo / Definición aérea",
-    "descripcion": "Especialista en ganar la red y cerrar puntos con remates por tres. Gran pegada y reflejos, aunque sufre en defensa desde el fondo.",
-    "vida": 90,
-    "ataque": 22,
-    "defensa": 10,
-    "velocidad": 18,
-    "golpeEspecial": "Remate por Tres"
+    "name": "CARLOS",
+    "role": "Ofensivo / Definición aérea",
+    "description": "Especialista en ganar la red y cerrar puntos con remates por tres. Gran pegada y reflejos, aunque sufre en defensa desde el fondo.",
+    "stats": {
+      "hp": 90,
+      "attack": 22,
+      "defense": 10,
+      "speed": 18
+    },
+    "special": {
+      "name": "Remate por Tres",
+      "multiplier": 1.5,
+      "power": 30,
+      "description": "Remate potente que saca la bola por tres metros."
+    }
   },
   {
     "id": "drive",
-    "nombre": "GONZALO",
-    "arquetipo": "Control / Globo y pared",
-    "descripcion": "Jugador paciente que desgasta al rival desde el fondo de pista. Aguanta intercambios largos gracias a su resistencia y salida de pared.",
-    "vida": 115,
-    "ataque": 15,
-    "defensa": 20,
-    "velocidad": 13,
-    "golpeEspecial": "Chiquita al Pie"
+    "name": "GONZALO",
+    "role": "Control / Globo y pared",
+    "description": "Jugador paciente que desgasta al rival desde el fondo de pista. Aguanta intercambios largos gracias a su resistencia y salida de pared.",
+    "stats": {
+      "hp": 115,
+      "attack": 15,
+      "defense": 20,
+      "speed": 13
+    },
+    "special": {
+      "name": "Chiquita al Pie",
+      "multiplier": 1.4,
+      "power": 25,
+      "description": "Bola baja a los pies que fuerza el error del rival."
+    }
   },
   {
     "id": "todoterreno",
-    "nombre": "JOSE",
-    "arquetipo": "Equilibrio / Cobertura total",
-    "descripcion": "Se adapta a cualquier ritmo de partido. Su velocidad superior le permite llegar a bolas imposibles y golpear primero en casi cada turno.",
-    "vida": 100,
-    "ataque": 18,
-    "defensa": 15,
-    "velocidad": 22,
-    "golpeEspecial": "Víbora Cruzada"
+    "name": "JOSE",
+    "role": "Equilibrio / Cobertura total",
+    "description": "Se adapta a cualquier ritmo de partido. Su velocidad superior le permite llegar a bolas imposibles y golpear primero en casi cada turno.",
+    "stats": {
+      "hp": 100,
+      "attack": 18,
+      "defense": 15,
+      "speed": 22
+    },
+    "special": {
+      "name": "Víbora Cruzada",
+      "multiplier": 1.45,
+      "power": 28,
+      "description": "Golpe cortado lateral con efecto venenoso."
+    }
   }
 ]
