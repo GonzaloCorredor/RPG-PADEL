@@ -19,14 +19,22 @@
     "connections": ["recepcion", "pista_central"]
   },
   {
-    "id": "bar",
-    "name": "Cafetería y Terraza",
-    "themeClass": "fondo-bar",
-    "description": "Desde la cristalera se ven todas las pistas indoor. Los jugadores comentan las jugadas mientras reponen fuerzas.",
-    "npcId": "camarera_sara",
-    "lootItemId": null,
-    "connections": ["recepcion", "pista_central"]
-  },
+  "id": "bar",
+  "name": "Cafetería y Terraza",
+  "themeClass": "fondo-bar",
+  "description": "Desde la cristalera se ven todas las pistas indoor. Los jugadores comentan las jugadas mientras reponen fuerzas.",
+  "npcId": "camarera_sara",
+  "lootItemId": "red-bull",
+  "lootItems": [
+    "red-bull",
+    "cafe",
+    "cafe",
+    "cerveza",
+    "cerveza",
+    "cerveza"
+  ],
+  "connections": ["recepcion", "pista_central"]
+},
   {
     "id": "pista_central",
     "name": "Pista Central",

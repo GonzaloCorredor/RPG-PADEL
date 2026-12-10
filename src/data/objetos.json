@@ -28,17 +28,39 @@
     "bonus": { "attack": 0, "defense": 5, "speed": 0 }
   },
   {
-    "id": "isotonica",
-    "name": "Bebida Isotónica",
+    "id": "red-bull",
+    "name": "RedBull",
     "category": "Consumibles",
-    "description": "Recupera +40 puntos de Resistencia (Vida) al instante.",
+    "description": "Recupera +40 puntos de Vida.",
     "heal": 40
   },
   {
     "id": "barrita",
     "name": "Barrita Energética",
     "category": "Consumibles",
-    "description": "Aporte rápido de energía. Recupera +25 puntos de Resistencia (Vida).",
+    "description": "Aporte rápido de energía. Recupera +25 puntos de Vida.",
     "heal": 25
+  },
+  {
+    "id": "agua",
+    "name": "Botella de Agua",
+    "category": "Consumibles",
+    "description": "Recupera 5 puntos de vida.",
+    "heal": 5
+  },
+  {
+    "id": "cafe",
+    "name": "Café",
+    "category": "Consumibles",
+    "description": "Recupera 10 puntos de vida.",
+    "heal": 10
+  },
+  {
+    "id": "cerveza",
+    "name": "Cerveza",
+    "category": "Consumibles",
+    "description": "Recupera 2 puntos de vida, pero resta 4 de velocidad.",
+    "heal": 2,
+    "speed": -4
   }
 ]
