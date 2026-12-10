@@ -32,7 +32,7 @@
     "flagRequired": "habloConSara",
     "options": [
       {
-        "label": "Pedir una Bebida Isotónica fría",
+        "label": "Pedir una Red bull fría",
         "response": "Aquí tienes, guárdala en el paletero para recuperarte en mitad del partido.",
         "rewardItemId": "isotonica",
         "statBoost": null,
