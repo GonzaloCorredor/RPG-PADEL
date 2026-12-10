@@ -1,154 +1,92 @@
-import { useState } from "react";
 import "./Inventario.css";
+
+const CATEGORIAS = ["Palas", "Accesorios", "Consumibles"];
 
 const Inventario = ({
   jugador,
-  inventario = [],
-  onEquipar,
-  onUsarObjeto,
+  estadisticasTotales,
+  inventario,
+  equipado,
+  onEquiparObjeto,
+  onUsarConsumible,
   onCerrar,
 }) => {
-  const [mensajeAviso, setMensajeAviso] = useState("");
-
-  const hpActual = jugador?.stats?.hp ?? 0;
-  const hpMax = jugador?.stats?.maxHp ?? hpActual;
-
-  const palas = inventario.filter(
-    (item) => item.type === "pala" || item.tipo === "pala"
-  );
-  const accesorios = inventario.filter(
-    (item) => item.type === "accesorio" || item.tipo === "accesorio"
-  );
-  const consumibles = inventario.filter(
-    (item) => item.type === "consumible" || item.tipo === "consumible"
-  );
-
-  const manejarTomar = (item) => {
-    if (hpActual >= hpMax) {
-      setMensajeAviso("No puedes ya tienes la vida al máximo");
-      return;
-    }
-
-    setMensajeAviso("");
-    if (onUsarObjeto) {
-      onUsarObjeto(item);
-    }
-  };
-
-  const manejarEquipar = (item) => {
-    setMensajeAviso("");
-    if (onEquipar) {
-      onEquipar(item);
-    }
-  };
-
-  const renderTarjetaObjeto = (item, esConsumible = false) => {
-    const nombre = item.name || item.nombre;
-    const descripcion = item.description || item.descripcion;
-    const estaEquipado = Boolean(item.equipado || item.equipped);
-
-    return (
-      <div key={item.id} className="tarjeta-objeto">
-        <div className="info-objeto">
-          <h4>{nombre}</h4>
-          <p>{descripcion}</p>
-        </div>
-
-        <div className="accion-objeto">
-          {esConsumible ? (
-            <button
-              type="button"
-              className="boton-objeto boton-tomar"
-              onClick={() => manejarTomar(item)}
-            >
-              Tomar
-            </button>
-          ) : (
-            <button
-              type="button"
-              className={`boton-objeto ${
-                estaEquipado ? "boton-equipado" : "boton-equipar"
-              }`}
-              disabled={estaEquipado}
-              onClick={() => manejarEquipar(item)}
-            >
-              {estaEquipado ? "Equipado" : "Equipar"}
-            </button>
-          )}
-        </div>
-      </div>
-    );
-  };
-
   return (
-    <div className="fondo-modal-paletero" onClick={onCerrar}>
-      <div
-        className="ventana-paletero"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="cabecera-paletero">
-          <h2>Paletero</h2>
-          {onCerrar && (
-            <button
-              type="button"
-              className="boton-cerrar-paletero"
-              onClick={onCerrar}
-            >
-              Cerrar
-            </button>
-          )}
+    <div className="fondo-modal">
+      <div className="caja-modal ventana-inventario">
+        <div className="cabecera-modal">
+          <h2>Paletero y Estadísticas</h2>
+          <button className="boton boton-pequeno boton-secundario" onClick={onCerrar}>
+            X
+          </button>
         </div>
 
-        <div className="resumen-estadisticas-paletero">
-          <div className="dato-stat">
-            Vida: <strong>{hpActual}/{hpMax}</strong>
-          </div>
-          <div className="dato-stat">
-            Ataque: <strong>{jugador?.stats?.attack ?? 0}</strong>
-          </div>
-          <div className="dato-stat">
-            Defensa: <strong>{jugador?.stats?.defense ?? 0}</strong>
-          </div>
-          <div className="dato-stat">
-            Velocidad: <strong>{jugador?.stats?.speed ?? 0}</strong>
+        <div className="resumen-estadisticas">
+          <h3>
+            {jugador.name} ({jugador.className})
+          </h3>
+          <div className="pildoras-estadisticas">
+            <span>Vida: {estadisticasTotales.hp}/{estadisticasTotales.maxHp}</span>
+            <span>Ataque: {estadisticasTotales.attack}</span>
+            <span>Defensa: {estadisticasTotales.defense}</span>
+            <span>Velocidad: {estadisticasTotales.speed}</span>
           </div>
         </div>
 
-        {mensajeAviso && (
-          <div className="aviso-paletero" role="alert">
-            {mensajeAviso}
-          </div>
-        )}
+        <div className="categorias-inventario">
+          {CATEGORIAS.map((categoria) => {
+            const objetosCategoria = inventario.filter(
+              (item) => item.category === categoria
+            );
 
-        <div className="contenido-paletero">
-          {inventario.length === 0 ? (
-            <p className="paletero-vacio">
-              No tienes objetos en tu paletero todavía.
-            </p>
-          ) : (
-            <>
-              {palas.length > 0 && (
-                <section className="seccion-objetos">
-                  <h3>Palas</h3>
-                  {palas.map((item) => renderTarjetaObjeto(item, false))}
-                </section>
-              )}
+            return (
+              <div key={categoria} className="seccion-categoria">
+                <h4>{categoria}</h4>
+                {objetosCategoria.length === 0 ? (
+                  <p className="categoria-vacia">
+                    No tienes objetos en esta categoría todavía.
+                  </p>
+                ) : (
+                  <div className="lista-objetos">
+                    {objetosCategoria.map((item, idx) => {
+                      const estaEquipado =
+                        equipado.Palas?.id === item.id ||
+                        equipado.Accesorios?.id === item.id;
 
-              {accesorios.length > 0 && (
-                <section className="seccion-objetos">
-                  <h3>Accesorios</h3>
-                  {accesorios.map((item) => renderTarjetaObjeto(item, false))}
-                </section>
-              )}
+                      return (
+                        <div
+                          key={`${item.id}-${idx}`}
+                          className={`fila-objeto ${estaEquipado ? "equipado" : ""}`}
+                        >
+                          <div>
+                            <strong>{item.name}</strong>
+                            <p>{item.description}</p>
+                          </div>
 
-              {consumibles.length > 0 && (
-                <section className="seccion-objetos">
-                  <h3>Consumibles</h3>
-                  {consumibles.map((item) => renderTarjetaObjeto(item, true))}
-                </section>
-              )}
-            </>
-          )}
+                          {item.category === "Consumibles" ? (
+                            <button
+                              className="boton boton-pequeno boton-exito"
+                              onClick={() => onUsarConsumible(idx)}
+                            >
+                              Tomar
+                            </button>
+                          ) : (
+                            <button
+                              className="boton boton-pequeno boton-primario"
+                              disabled={estaEquipado}
+                              onClick={() => onEquiparObjeto(item)}
+                            >
+                              {estaEquipado ? "Equipado" : "Equipar"}
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
