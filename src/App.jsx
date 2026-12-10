@@ -147,6 +147,12 @@ function App() {
   const cerrarDialogo = (idRivalCombate) => {
     setIdDialogoActivo(null);
     if (idRivalCombate) {
+      if (!equipado.Palas) {
+        mostrarAviso(
+          "¡Necesitas una pala equipada para jugar! Cógela en Vestuarios y equípala en tu Paletero."
+        );
+        return;
+      }
       const rival = rivalesDatos.find((e) => e.id === idRivalCombate);
       setRivalActivo(rival);
       setPantalla("combate");
