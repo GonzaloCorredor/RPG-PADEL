@@ -1,4 +1,4 @@
-.seleccion-personaje {
+.pantalla-seleccion {
   min-height: 100vh;
   width: 100%;
   display: flex;
@@ -11,37 +11,42 @@
   color: #f8fafc;
 }
 
-.seleccion-personaje h1,
-.seleccion-personaje h2 {
+.pantalla-seleccion h2 {
   color: #facc15;
-  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
   text-align: center;
   text-shadow: 3px 3px 0 #000000;
-  margin: 0 0 20px 0;
+  margin: 0 0 22px 0;
   letter-spacing: 1px;
 }
 
-/* Fila del input de nombre */
-.campo-nombre,
-.grupo-nombre {
+.formulario-seleccion {
+  width: 100%;
+  max-width: 1140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Input del nombre del jugador */
+.grupo-entrada {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 14px;
-  margin-bottom: 28px;
+  margin-bottom: 30px;
+  position: relative;
 }
 
-.campo-nombre label,
-.grupo-nombre label {
+.grupo-entrada label {
   font-weight: 700;
   font-size: 1rem;
   color: #ffffff;
   text-shadow: 2px 2px 0 #000000;
 }
 
-.campo-nombre input,
-.grupo-nombre input {
+.grupo-entrada input {
   background-color: #0b1324;
   color: #ffffff;
   border: 2px solid #94a3b8;
@@ -54,33 +59,37 @@
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.campo-nombre input::placeholder,
-.grupo-nombre input::placeholder {
+.grupo-entrada input::placeholder {
   color: #64748b;
 }
 
-.campo-nombre input:focus,
-.grupo-nombre input:focus {
+.grupo-entrada input:focus {
   border-color: #facc15;
   box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
 }
 
-/* Contenedor de las 3 tarjetas: misma altura y alineación horizontal exacta */
-.grid-personajes,
-.lista-personajes,
-.contenedor-personajes {
+.mensaje-error {
+  width: 100%;
+  text-align: center;
+  color: #f87171;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+/* Cuadrícula de 3 tarjetas perfectamente alineadas */
+.cuadricula-tarjetas {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   align-items: stretch;
   width: 100%;
-  max-width: 1140px;
   margin: 0 auto 30px auto;
 }
 
-/* Tarjeta base */
+/* Tarjeta base (neutraliza desplazamientos previos de .destacada) */
 .tarjeta-personaje,
-.card-personaje {
+.tarjeta-personaje.destacada {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -88,6 +97,7 @@
   border: 3px solid #65a30d;
   border-radius: 6px;
   padding: 20px;
+  margin: 0;
   box-sizing: border-box;
   cursor: pointer;
   position: relative;
@@ -99,11 +109,8 @@
     filter 0.18s ease;
 }
 
-/* Estado seleccionado: borde dorado y brillo sin levantar ni descuadrar el cuadro */
-.tarjeta-personaje.seleccionada,
-.tarjeta-personaje.activa,
-.card-personaje.seleccionada,
-.card-personaje.activa {
+/* Tarjeta seleccionada: brillo dorado sin levantar el cuadro */
+.tarjeta-personaje.seleccionada {
   border-color: #facc15;
   box-shadow:
     0 0 18px rgba(250, 204, 21, 0.55),
@@ -111,13 +118,9 @@
   transform: translateY(0) scale(1);
 }
 
-/* Hover muy marcado al pasar el ratón (tanto en tarjetas normales como en la seleccionada) */
+/* Efecto hover muy marcado al pasar el ratón */
 .tarjeta-personaje:hover,
-.tarjeta-personaje.seleccionada:hover,
-.tarjeta-personaje.activa:hover,
-.card-personaje:hover,
-.card-personaje.seleccionada:hover,
-.card-personaje.activa:hover {
+.tarjeta-personaje.seleccionada:hover {
   transform: translateY(-10px) scale(1.03);
   border-color: #fef08a;
   filter: brightness(1.18);
@@ -128,28 +131,27 @@
   z-index: 2;
 }
 
-/* Textos internos de cada tarjeta */
-.tarjeta-personaje h3,
-.card-personaje h3 {
+/* Cabecera de tarjeta */
+.cabecera-personaje {
+  margin-bottom: 14px;
+}
+
+.cabecera-personaje h3 {
   color: #facc15;
-  font-size: 1.15rem;
-  margin: 0 0 6px 0;
+  font-size: 1.25rem;
+  margin: 0 0 4px 0;
   text-shadow: 2px 2px 0 #000000;
+  letter-spacing: 0.5px;
 }
 
-.tarjeta-personaje .arquetipo,
-.tarjeta-personaje .subtitulo,
-.card-personaje .arquetipo,
-.card-personaje .subtitulo {
+.cabecera-personaje small {
+  display: block;
   color: #7dd3fc;
-  font-size: 0.88rem;
-  margin: 0 0 14px 0;
+  font-size: 0.86rem;
 }
 
-.tarjeta-personaje .descripcion,
-.tarjeta-personaje p,
-.card-personaje .descripcion,
-.card-personaje p {
+/* Descripción */
+.descripcion-personaje {
   color: #e2e8f0;
   font-size: 0.9rem;
   line-height: 1.55;
@@ -157,29 +159,27 @@
   flex-grow: 1;
 }
 
-/* Caja de estadísticas 2x2 */
-.stats-personaje,
-.estadisticas-personaje {
+/* Lista 2x2 de estadísticas */
+.lista-estadisticas {
+  list-style: none;
+  margin: 0 0 12px 0;
+  padding: 12px 14px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px 12px;
   background: rgba(3, 12, 28, 0.78);
   border: 1px solid rgba(148, 163, 184, 0.28);
   border-radius: 4px;
-  padding: 12px 14px;
-  margin-bottom: 12px;
   font-size: 0.88rem;
+  color: #f8fafc;
 }
 
-.stats-personaje span,
-.stats-personaje strong,
-.estadisticas-personaje span,
-.estadisticas-personaje strong {
+.lista-estadisticas strong {
   color: #facc15;
 }
 
-/* Caja de golpe especial */
-.golpe-especial {
+/* Etiqueta de golpe especial */
+.etiqueta-especial {
   background: rgba(3, 12, 28, 0.78);
   border: 1px solid rgba(148, 163, 184, 0.28);
   border-radius: 4px;
@@ -188,14 +188,12 @@
   color: #ffffff;
 }
 
-.golpe-especial span,
-.golpe-especial strong {
+.etiqueta-especial strong {
   color: #facc15;
 }
 
 /* Botones inferiores */
-.acciones-seleccion,
-.botones-seleccion {
+.botones-formulario {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -203,8 +201,7 @@
   flex-wrap: wrap;
 }
 
-.acciones-seleccion button,
-.botones-seleccion button {
+.botones-formulario .boton {
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 700;
@@ -216,31 +213,24 @@
   transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
-.acciones-seleccion button:first-child,
-.botones-seleccion button:first-child,
-.btn-volver {
+.botones-formulario .boton-secundario {
   background-color: #1e293b;
   border: 2px solid #cbd5e1;
 }
 
-.acciones-seleccion button:last-child,
-.botones-seleccion button:last-child,
-.btn-confirmar {
+.botones-formulario .boton-primario {
   background-color: #15803d;
   border: 2px solid #a3e635;
 }
 
-.acciones-seleccion button:hover,
-.botones-seleccion button:hover {
+.botones-formulario .boton:hover {
   transform: translateY(-3px);
   filter: brightness(1.18);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
 }
 
 @media (max-width: 900px) {
-  .grid-personajes,
-  .lista-personajes,
-  .contenedor-personajes {
+  .cuadricula-tarjetas {
     grid-template-columns: 1fr;
   }
 }
